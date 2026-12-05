@@ -3,60 +3,8 @@
   "harnessVersion": "1",
   "syncFiles": [
     {
-      "path": ".claude/agents/browser-uipreview.md",
-      "sha256": "d0770d63e604cb4b8fb840505b949fd6d250c46bed979871392a3103b2e44f3b"
-    },
-    {
-      "path": ".claude/agents/browser-web.md",
-      "sha256": "c609c1c4a9a4d46f8877cc869e83e6b229ec33daf9ac78d46ef33773ed1eacf6"
-    },
-    {
-      "path": ".claude/hooks/browser-profile-audit.sh",
-      "sha256": "e11ad5b1354de02072f30102c91c1f509f7a0e38e419a4d1227a4be4e279de66"
-    },
-    {
-      "path": ".claude/hooks/post-edit-advisor.sh",
-      "sha256": "388649a3a95a866432f6d64069878bfe8511c80f2ffdbb5da0b9aa23ecd3c4ee"
-    },
-    {
-      "path": ".claude/hooks/pre-bash-gate.sh",
-      "sha256": "b91a915c6b2cd2ec8a780b44cac00a32187bab56064ed6ff10713ffeae46ae26"
-    },
-    {
-      "path": ".claude/hooks/pre-commit-deploy-doc.sh",
-      "sha256": "dc1cf503d3ff351d58ee2e4516f26893d47b1c71fb7e852bbb724e4e9a2ebe47"
-    },
-    {
-      "path": ".claude/hooks/pre-compact-guard.sh",
-      "sha256": "a9ac90732b5257de6a756c7e8e780d0d415d4720cdd9fdac15174d2c8f2eb16a"
-    },
-    {
-      "path": ".claude/hooks/pre-edit-content-scan.sh",
-      "sha256": "7b1b591a1ae69accb4555ff76b3c7b56a10ebb6792a9ae69bed8a4bcebe81aac"
-    },
-    {
-      "path": ".claude/hooks/pre-edit-orchestrator-gate.sh",
-      "sha256": "88fdf79aa4957f952bbe929f21358930d812ebce5baf93e6233a417327686ae4"
-    },
-    {
-      "path": ".claude/hooks/pre-edit-service-alert-gate.sh",
-      "sha256": "7eba64aaaaf7a7cfb83a1e7fc2cdc46a5a227fa518fa53709cf47b8e178e998e"
-    },
-    {
-      "path": ".claude/hooks/pre-read-inject-dir-doc.sh",
-      "sha256": "c124e4064966412620affd3473cc6ec66aa842a5ed5460ac0079d88e00b3e185"
-    },
-    {
-      "path": ".claude/hooks/session-start.sh",
-      "sha256": "dc7f73f68029f30426569ec4aa09988a140cfca518abbd5309a58b5ef2f5b82c"
-    },
-    {
-      "path": ".claude/hooks/subagent-stop-record.sh",
-      "sha256": "b7a4542a3277e4c784144639dc56119e8cd27ba43542b35a1ec6bdba0e16609c"
-    },
-    {
       "path": ".claude/rules/project/harness-vars.md",
-      "sha256": "99a97d3a87d1c2014478233e4880e7232259d8601af37553717bb93d4a90ad9e"
+      "sha256": "88d1f4b160c9462727384148869d2634dd5dd56307c25142f977153e7f9f98fb"
     },
     {
       "path": ".claude/skills/deploy-production/SKILL.md",
@@ -109,8 +57,6 @@
   ],
   "preservePaths": [
     ".claude/allowed-hosts.txt",
-    ".claude/hooks/post-bash-stuck-detector.sh",
-    ".claude/hooks/pre-task-dispatch-gate.sh",
     ".claude/memory-mirror/MEMORY.md",
     ".claude/protected-paths.txt",
     ".claude/rules/project/browser-mcp-profiles.md",
@@ -144,7 +90,8 @@
     "HARNESS_DEPLOY_REMOTE": "origin",
     "HARNESS_DEPLOY_HEALTHCHECK": "<healthcheck-cmd>",
     "HARNESS_CLOAK_MCP_CMD": "cloakbrowsermcp",
-    "HARNESS_PROFILE": "thin"
+    "HARNESS_PROFILE": "thin",
+    "HARNESS_HOOKS_LAYER": "machine"
   },
   "modelDefaults": {
     "gemini": "gemini-3.1-pro-preview",
@@ -161,42 +108,42 @@
       {
         "event": "PostToolUse",
         "matcher": "Edit|Write|MultiEdit",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/post-edit-advisor.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/post-edit-advisor.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; [ \"${HARNESS_MACHINE_HOOKS:-}\" = optional ] && exit 0; exit 1"
       },
       {
         "event": "PreCompact",
         "matcher": "auto",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-compact-guard.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/pre-compact-guard.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; [ \"${HARNESS_MACHINE_HOOKS:-}\" = optional ] && exit 0; exit 1"
       },
       {
         "event": "PreToolUse",
         "matcher": "Bash",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-bash-gate.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/pre-bash-gate.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; exit 2"
       },
       {
         "event": "PreToolUse",
         "matcher": "Bash",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-deploy-doc.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/pre-commit-deploy-doc.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; exit 2"
       },
       {
         "event": "PreToolUse",
         "matcher": "Edit|Write|MultiEdit|NotebookEdit",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-edit-content-scan.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/pre-edit-content-scan.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; exit 2"
       },
       {
         "event": "PreToolUse",
         "matcher": "Edit|Write|MultiEdit|NotebookEdit",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-edit-orchestrator-gate.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/pre-edit-orchestrator-gate.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; exit 2"
       },
       {
         "event": "PreToolUse",
         "matcher": "Edit|Write|MultiEdit|NotebookEdit",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-edit-service-alert-gate.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/pre-edit-service-alert-gate.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; exit 2"
       },
       {
         "event": "PreToolUse",
         "matcher": "Read|Edit|Write|MultiEdit",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-read-inject-dir-doc.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/pre-read-inject-dir-doc.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; exit 2"
       },
       {
         "event": "PreToolUse",
@@ -206,12 +153,12 @@
       {
         "event": "SessionStart",
         "matcher": "",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/session-start.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; [ \"${HARNESS_MACHINE_HOOKS:-}\" = optional ] && exit 0; exit 1"
       },
       {
         "event": "SubagentStop",
         "matcher": "",
-        "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-stop-record.sh"
+        "command": "h=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/harness/hooks/subagent-stop-record.sh\"; [ -f \"$h\" ] && exec bash \"$h\"; echo \"harness: thiếu $h — chạy harness/install-global.sh\" >&2; [ \"${HARNESS_MACHINE_HOOKS:-}\" = optional ] && exit 0; exit 1"
       }
     ],
     "deny": [
