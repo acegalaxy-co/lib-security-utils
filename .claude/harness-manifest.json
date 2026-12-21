@@ -3,6 +3,10 @@
   "harnessVersion": "1",
   "syncFiles": [
     {
+      "path": ".claude/agents/delegate-gemini.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
       "path": ".claude/rules/project/harness-vars.md",
       "sha256": "88d1f4b160c9462727384148869d2634dd5dd56307c25142f977153e7f9f98fb"
     },
@@ -56,7 +60,7 @@
     },
     {
       "path": "scripts/delegate/run-gemini.sh",
-      "sha256": "14f4bd498f4e3f996a7954a9fef809e6da1679010152d84f4897db6f00afe1b3"
+      "sha256": "595219824f6a18160309536b1780b1f6653f95d59f8cee46cdb766ce2c6eeeb4"
     }
   ],
   "preservePaths": [
@@ -98,7 +102,7 @@
     "HARNESS_HOOKS_LAYER": "machine"
   },
   "modelDefaults": {
-    "gemini": "gemini-3.1-pro-preview",
+    "gemini": "gemini-4-neon-high",
     "codex": "gpt-5.6-terra",
     "deepseek": "openai/ds/deepseek-v4-pro"
   },
