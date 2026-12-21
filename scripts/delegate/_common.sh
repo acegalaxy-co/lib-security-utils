@@ -146,6 +146,9 @@ with_timeout() {
     timeout "$secs" "$@"
   elif command -v gtimeout >/dev/null 2>&1; then
     gtimeout "$secs" "$@"
+  elif command -v perl >/dev/null 2>&1; then
+    # Stock macOS fallback: SIGALRM kills the exec'd command (exit 142, not 124).
+    perl -e '$SIG{ALRM}="DEFAULT"; alarm shift; exec @ARGV' "$secs" "$@"
   else
     delegate_log timeout "WARNING: no timeout/gtimeout binary found — running without a time limit (brew install coreutils to enable)"
     "$@"

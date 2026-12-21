@@ -32,7 +32,7 @@
     },
     {
       "path": "scripts/delegate/_common.sh",
-      "sha256": "890020efc2137efe0436a766c198d330dbb3619b61f154cc14c0c1d22a0de13b"
+      "sha256": "1228b34e85395d76227fa3e310b52e59c228a54db62fc6bf80075e3ad1e3e933"
     },
     {
       "path": "scripts/delegate/doctor.sh",
@@ -41,6 +41,10 @@
     {
       "path": "scripts/delegate/lib/sitecustomize.py",
       "sha256": "1c5c783e11695c0cf68d3b5beaa10e4f5e02980e3fa48d761c654e830f41ccff"
+    },
+    {
+      "path": "scripts/delegate/run-aider-claude-api.sh",
+      "sha256": "5999c79f7efc6f135f6325a1453cfe51bb6923692f7111735754cfef35ea0dd3"
     },
     {
       "path": "scripts/delegate/run-aider-deepseek.sh",
